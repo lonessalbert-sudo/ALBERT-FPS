@@ -1,0 +1,27 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{295B9012-1403-4014-92D8-EC0C52067A7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlbertFpsOptimizer", "src\AlbertFpsOptimizer\AlbertFpsOptimizer.csproj", "{89230320-A1BF-483A-BB6A-5CD22026F576}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89230320-A1BF-483A-BB6A-5CD22026F576}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89230320-A1BF-483A-BB6A-5CD22026F576}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89230320-A1BF-483A-BB6A-5CD22026F576}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89230320-A1BF-483A-BB6A-5CD22026F576}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{89230320-A1BF-483A-BB6A-5CD22026F576} = {295B9012-1403-4014-92D8-EC0C52067A7F}
+	EndGlobalSection
+EndGlobal

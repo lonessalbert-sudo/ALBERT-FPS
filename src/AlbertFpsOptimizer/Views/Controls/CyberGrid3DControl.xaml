@@ -1,0 +1,36 @@
+<UserControl x:Class="AlbertFpsOptimizer.Views.Controls.CyberGrid3DControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False">
+    <Viewport3D ClipToBounds="True">
+        <Viewport3D.Camera>
+            <PerspectiveCamera Position="0, 2.2, 6.2"
+                               LookDirection="0, -0.34, -1"
+                               UpDirection="0, 1, 0"
+                               FieldOfView="58"/>
+        </Viewport3D.Camera>
+
+        <ModelVisual3D>
+            <ModelVisual3D.Content>
+                <AmbientLight Color="#FFFFFF"/>
+            </ModelVisual3D.Content>
+        </ModelVisual3D>
+
+        <!-- Grade 3D em perspectiva (Zero alocação por frame: apenas TranslateTransform3D no eixo Z) -->
+        <ModelVisual3D>
+            <ModelVisual3D.Content>
+                <GeometryModel3D x:Name="GridMeshModel">
+                    <GeometryModel3D.Material>
+                        <EmissiveMaterial Brush="#2A9333EA"/>
+                    </GeometryModel3D.Material>
+                    <GeometryModel3D.BackMaterial>
+                        <EmissiveMaterial Brush="#2A9333EA"/>
+                    </GeometryModel3D.BackMaterial>
+                    <GeometryModel3D.Transform>
+                        <TranslateTransform3D x:Name="GridScrollTransform" OffsetZ="0"/>
+                    </GeometryModel3D.Transform>
+                </GeometryModel3D>
+            </ModelVisual3D.Content>
+        </ModelVisual3D>
+    </Viewport3D>
+</UserControl>

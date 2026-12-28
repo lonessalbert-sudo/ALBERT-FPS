@@ -1,0 +1,30 @@
+# ==========================================================
+# ALBERT FPS Optimizer — .NET 8 / C# / WPF .gitignore
+# ==========================================================
+
+# Pastas de compilação e objetos temporários do .NET / MSBuild
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*_wpftmp.csproj
+
+# Pacote compilado local (publique os binários na aba "Releases" do GitHub)
+release/
+publish/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Arquivos temporários do Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
