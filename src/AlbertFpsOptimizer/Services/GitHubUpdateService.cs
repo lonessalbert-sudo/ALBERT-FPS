@@ -527,7 +527,7 @@ public sealed class GitHubUpdateService
         string? fallbackHash = null;
         foreach (string rawLine in sumsText.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
         {
-            string line = rawLine.Trim();
+            string line = rawLine.Trim().TrimStart('\uFEFF');
             if (line.Length < 64) continue;
 
             string candidateHash = line[..64];

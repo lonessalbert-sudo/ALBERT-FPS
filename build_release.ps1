@@ -74,7 +74,7 @@ foreach ($file in $GeneratedFiles) {
     }
 }
 
-$HashLines | Set-Content -LiteralPath $HashFile -Encoding UTF8
+[System.IO.File]::WriteAllLines($HashFile, $HashLines, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "`n==================================================================" -ForegroundColor Magenta
 Write-Host "  RELEASE CONCLUIDA COM SUCESSO!" -ForegroundColor Green
