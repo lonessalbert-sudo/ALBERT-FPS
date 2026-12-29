@@ -38,6 +38,8 @@ public sealed class GitHubUpdateService
 {
     public const string OfficialRepoSlug = "lonessalbert-sudo/ALBERT-FPS";
     private const string LatestReleaseApiUrl = "https://api.github.com/repos/lonessalbert-sudo/ALBERT-FPS/releases/latest";
+    private const string LatestReleaseWebUrl = "https://github.com/lonessalbert-sudo/ALBERT-FPS/releases/latest";
+    private const string ReleaseTagPathMarker = "/lonessalbert-sudo/ALBERT-FPS/releases/tag/";
     private const string AllowedDownloadPrefix = "https://github.com/lonessalbert-sudo/ALBERT-FPS/releases/download/";
     private const string TargetAssetFileName = "ALBERT_FPS_Optimizer.exe";
     private const string ChecksumAssetFileName = "SHA256SUMS.txt";
@@ -139,14 +141,10 @@ public sealed class GitHubUpdateService
                 };
             }
 
-            if (response.StatusCode == HttpStatusCode.Forbidden)
+            if (response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
             {
-                return new GitHubReleaseCheckResult
-                {
-                    IsSuccess = false,
-                    LocalVersion = localVer,
-                    Message = "Limite temporario de consultas da API publica do GitHub atingido (HTTP 403). Tente novamente em alguns minutos."
-                };
+                // Fallback oficial via redirecionamento HTTPS de github.com/releases/latest (imune ao rate-limit de 60 req/h em IPs CGNAT)
+                return await CheckViaDirectReleaseRedirectAsync(localVer, timeoutCts.Token);
             }
 
             if (!response.IsSuccessStatusCode)
@@ -484,6 +482,86 @@ public sealed class GitHubUpdateService
                 Message = $"Nao foi possivel concluir a atualizacao ({ex.Message}). Seu executavel atual permanece 100% integro."
             };
         }
+    }
+
+    private static async Task<GitHubReleaseCheckResult> CheckViaDirectReleaseRedirectAsync(Version localVer, CancellationToken ct)
+    {
+        using var headReq = new HttpRequestMessage(HttpMethod.Head, LatestReleaseWebUrl);
+        using HttpResponseMessage resp = await SharedHttpClient.SendAsync(headReq, HttpCompletionOption.ResponseHeadersRead, ct);
+
+        Uri? finalUri = resp.RequestMessage?.RequestUri;
+        string finalPath = finalUri?.AbsolutePath ?? string.Empty;
+
+        int markerIdx = finalPath.IndexOf(ReleaseTagPathMarker, StringComparison.OrdinalIgnoreCase);
+        if (!resp.IsSuccessStatusCode || markerIdx < 0)
+        {
+            return new GitHubReleaseCheckResult
+            {
+                IsSuccess = true,
+                IsUpdateAvailable = false,
+                LocalVersion = localVer,
+                Message = $"Voce ja utiliza a versao local mais recente (v{localVer})."
+            };
+        }
+
+        string tagName = Uri.UnescapeDataString(finalPath[(markerIdx + ReleaseTagPathMarker.Length)..]).Trim('/');
+        if (!TryParseVersionTag(tagName, out Version remoteVer))
+        {
+            return new GitHubReleaseCheckResult
+            {
+                IsSuccess = false,
+                LocalVersion = localVer,
+                Message = $"Nao foi possivel interpretar a tag de versao remota ('{tagName}')."
+            };
+        }
+
+        if (remoteVer <= localVer)
+        {
+            return new GitHubReleaseCheckResult
+            {
+                IsSuccess = true,
+                IsUpdateAvailable = false,
+                LocalVersion = localVer,
+                RemoteVersion = remoteVer,
+                RemoteTag = tagName,
+                ReleaseTitle = $"ALBERT FPS Optimizer {tagName}",
+                Message = $"Seu ALBERT FPS Optimizer ja esta atualizado na ultima versao oficial (v{localVer})."
+            };
+        }
+
+        string escapedTag = Uri.EscapeDataString(tagName);
+        string exeUrl = $"{AllowedDownloadPrefix}{escapedTag}/{TargetAssetFileName}";
+        string sumsUrl = $"{AllowedDownloadPrefix}{escapedTag}/{ChecksumAssetFileName}";
+
+        // Confirma via HEAD que o asset ALBERT_FPS_Optimizer.exe existe na Release oficial antes de sinalizar atualização
+        using var assetHead = new HttpRequestMessage(HttpMethod.Head, exeUrl);
+        using HttpResponseMessage assetResp = await SharedHttpClient.SendAsync(assetHead, HttpCompletionOption.ResponseHeadersRead, ct);
+        if (!assetResp.IsSuccessStatusCode)
+        {
+            return new GitHubReleaseCheckResult
+            {
+                IsSuccess = false,
+                LocalVersion = localVer,
+                RemoteVersion = remoteVer,
+                RemoteTag = tagName,
+                Message = $"Nova versao {tagName} detectada, porem o executavel '{TargetAssetFileName}' ainda nao esta disponivel para download."
+            };
+        }
+
+        long exeSize = assetResp.Content.Headers.ContentLength ?? 0;
+        return new GitHubReleaseCheckResult
+        {
+            IsSuccess = true,
+            IsUpdateAvailable = true,
+            LocalVersion = localVer,
+            RemoteVersion = remoteVer,
+            RemoteTag = tagName,
+            ReleaseTitle = $"ALBERT FPS Optimizer {tagName}",
+            ExeDownloadUrl = exeUrl,
+            ExeSizeBytes = exeSize,
+            ChecksumsDownloadUrl = sumsUrl,
+            Message = $"Nova atualizacao oficial disponivel: v{remoteVer}!"
+        };
     }
 
     private static async Task<string?> FetchExpectedSha256Async(
