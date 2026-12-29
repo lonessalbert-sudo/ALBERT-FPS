@@ -2,14 +2,14 @@
 
 <img src="./ALBERT%20FPS.png" alt="ALBERT FPS Optimizer Official Emblem" width="148" />
 
-# ⚡ ALBERT FPS Optimizer `v4.1.0`
+# ⚡ ALBERT FPS Optimizer `v4.2.0`
 
-**Terminal CLI 3D Acelerado por GPU para Otimização Segura de FPS, Frame-Time e Input Lag no Roblox**  
+**Aplicação CLI Nativa para Terminal Windows (Estilo Minimalista Git Bash) — Otimização Segura de FPS, Frame-Time e Input Lag no Roblox**  
 Compatível com **Roblox Oficial**, **Corestrap**, **Bloxstrap** e **Fishstrap** no **Windows 10 & Windows 11 (x64)**
 
-[![Versão Atual](https://img.shields.io/badge/Vers%C3%A3o-v4.1.0-9333EA?style=for-the-badge)](https://github.com/lonessalbert-sudo/ALBERT-FPS/releases)
+[![Versão Atual](https://img.shields.io/badge/Vers%C3%A3o-v4.2.0-9333EA?style=for-the-badge)](https://github.com/lonessalbert-sudo/ALBERT-FPS/releases)
 [![Plataforma](https://img.shields.io/badge/Windows-10%20%7C%2011%20(x64)-8B5CF6?style=for-the-badge)](https://github.com/lonessalbert-sudo/ALBERT-FPS)
-[![Engine](https://img.shields.io/badge/.NET%208-WPF%203D%20CLI-22D3EE?style=for-the-badge)](./src/AlbertFpsOptimizer)
+[![Engine](https://img.shields.io/badge/.NET%208-Native%20Console%20CLI-22C55E?style=for-the-badge)](./src/AlbertFpsOptimizer)
 [![Segurança](https://img.shields.io/badge/Anti--Ban-100%25%20Zero%20Risk-22C55E?style=for-the-badge)](./SECURITY.md)
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-C084FC?style=for-the-badge)](./LICENSE)
 
@@ -19,36 +19,28 @@ Compatível com **Roblox Oficial**, **Corestrap**, **Bloxstrap** e **Fishstrap**
 
 ---
 
-## 🖥️ Visão Geral & Demonstração Visual da Interface CLI 3D
+## 🖥️ Visão Geral & Demonstração Visual da Interface CLI Nativa
 
-O **ALBERT FPS Optimizer** combina a agilidade de um **Terminal CLI controlado por teclado (`[0-9]` / `[U]`) e mouse** com uma cena **DirectX 3D nativa (`Viewport3D`)** — incluindo tela de carregamento *Splash 3D* com emblema oficial, cristal octaédrico facetado e grade wireframe em perspectiva que **pausa 100% da renderização e dos timers (`0,0% de CPU/GPU`)** automaticamente quando minimizado ou durante a partida.
+O **ALBERT FPS Optimizer** opera 100% como uma **aplicação CLI nativa no Console / Terminal do Windows** (zero frameworks gráficos pesados, consumo mínimo de RAM/CPU e inicialização instantânea), seguindo o modelo visual minimalista do **Git Bash em modo escuro**: barra superior escura nativa com `ALBERT FPS.ico`, fundo preto sólido (`#000000`), sequências ANSI/VT100 sem flickering e prompt colorido `usuario@HOST ALBERT-FPS ~` / `$ `:
 
 ```text
->_ ALBERT PRO OPTIMIZER // ROBLOX & STRAP 3D CLI v4.1.0         [MODO ADMIN ATIVO] [3D: ATIVO] [PING: 18 ms]
-┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   █████╗  ██╗      ██████╗  ███████╗ ██████╗  ████████╗   :: TELEMETRIA DO SISTEMA ::                    │
-│  ██╔══██╗ ██║      ██╔══██╗ ██╔════╝ ██╔══██╗ ╚══██╔══╝   CPU : Processador Detectado                    │
-│  ███████║ ██║      ██████╔╝ █████╗   ██████╔╝    ██║      GPU : GPU Dedicada DirectX                     │
-│  ██╔══██║ ██║      ██╔══██╗ ██╔══╝   ██╔══██╗    ██║      RAM : Livres / Total GB                        │
-│  ██║  ██║ ███████╗ ██████╔╝ ███████╗ ██║  ██║    ██║      SO  : 8/8 Otimiz. | Snapshot Ativo             │
-│  ╚═╝  ╚═╝ ╚══════╝ ╚═════╝  ╚══════╝ ╚═╝  ╚═╝    ╚═╝                                                     │
-│  Arquivo Alvo : [Corestrap] C:\Users\...\Versions\version-xxxx\RobloxPlayerBeta.exe                      │
-│  Integridade  : [SEGURO] Assinatura Authenticode Valida (Roblox Corporation)                             │
-└──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-+-------------------------------- MENU PRINCIPAL CLI (USE TECLAS [0-9 / U], SETAS OU CLIQUE) --------------+
-  [1]  Selecionar Arquivo do Roblox       (Abrir Explorador / Trocar Cliente + Escanear Alvo)
-  [2]  Escanear & Auditar Alvo Atual      (Checar GPU, FSO, CPU, MMCSS, DVR, Rede, HAGS e Cache)
-› [3]  Otimizacao Completa Competitiva    (Recomendado: Max FPS + Baixo Input Lag + Backup Auto)
-  [4]  Otimizacao Equilibrada Segura      (Uso Diario: Cache + GPU + Sem FSO + Game Mode/DVR Off)
-  [5]  Limpeza Segura de Cache & Shaders  (Logs, HTTP, Temp, DirectX/NVIDIA/AMD - Preserva Login)
-  [6]  Otimizacao de Rede & Latencia      (Flush DNS + Sem Network Throttling + Ping Antes/Depois)
-  [7]  Turbo Memoria RAM & Energia        (Liberar RAM Standby via Kernel + Plano Alto Desempenho)
-  [8]  Configuracoes Avancadas CLI        (HAGS GPU, Ponto de Restauracao, Preset Oficial e Backup)
-  [9]  Reverter Tudo (Rollback 100% Fiel) (Restaurar Snapshot Exato original_state.json + Energia)
-  [U]  Atualizar ALBERT FPS (GitHub Sync) (Buscar & Baixar Nova Versao Oficial em Tempo Real)
-  [0]  Sair                               (Encerrar Terminal ALBERT FPS Optimizer)
-+----------------------------------------------------------------------------------------------------------+
-albert@optimizer [MENU] >> Escolha uma opcao [0-9 / U] (ou Setas + Enter): █
+ALBERT FPS Optimizer v4.2.0 (Windows 10/11 | modo: admin | auditoria: 8/8 | snapshot-ativo)
+alvo: [Corestrap] C:\Users\...\Versions\version-xxxx\RobloxPlayerBeta.exe | Authenticode OK (Roblox Corporation)
+
+  [1] target    Selecionar RobloxPlayerBeta.exe (Explorer / Auto-Detect)
+  [2] scan      Auditar sistema, GPU, FSO, MMCSS, Rede e assinatura digital
+  [3] compete   Otimizacao Completa Competitiva (Max FPS & Baixo Input Lag)
+  [4] balanced  Otimizacao Equilibrada Segura (Cache + GPU + FSO + GameDVR Off)
+  [5] clean     Limpeza segura de cache e shaders (preserva logins/mods)
+  [6] network   Otimizacao de rede, Flush DNS e teste de latencia
+  [7] memory    Liberar RAM Standby via kernel e Plano Alto Desempenho
+  [8] advanced  Opcoes avancadas (HAGS, Ponto de Restauracao, Preset, Backups)
+  [9] rollback  Reverter tudo (restaurar snapshot fiel original_state.json)
+  [u] update    Verificar e baixar nova versao oficial (GitHub Releases)
+  [0] exit      Encerrar ('clear' limpa a tela | 'help' exibe os comandos)
+
+usuario@DESKTOP ALBERT-FPS ~
+$ 
 ```
 
 > **Nota sobre ativos visuais:** A identidade oficial em alta resolução está incluída na raiz do repositório em [`ALBERT FPS.png`](./ALBERT%20FPS.png) e [`ALBERT FPS.ico`](./ALBERT%20FPS.ico).

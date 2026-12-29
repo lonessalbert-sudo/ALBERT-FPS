@@ -12,7 +12,6 @@ public sealed class SystemHardwareInfo
     public bool IsAdministrator { get; init; }
     public bool HasBattery { get; init; }
     public bool IsOnBattery { get; init; }
-    public int WpfRenderTier { get; init; }
     public bool HagsSupported { get; init; }
     public bool HagsEnabled { get; init; }
     public string ActivePowerPlanGuid { get; set; } = string.Empty;
@@ -28,5 +27,4 @@ public sealed class SystemHardwareInfo
     }
 
     public string RamSummary => $"{AvailableRamGb:F1} GB livres / {TotalRamGb:F1} GB";
-    public string RenderTierSummary => WpfRenderTier >= 2 ? "Tier 2 (GPU DirectX 3D)" : $"Tier {WpfRenderTier}";
 }

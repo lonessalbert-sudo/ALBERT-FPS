@@ -3,7 +3,6 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Text.RegularExpressions;
-using System.Windows.Media;
 using AlbertFpsOptimizer.Models;
 using Microsoft.Win32;
 
@@ -37,7 +36,6 @@ public sealed partial class HardwareDetectionService
         (bool hasBattery, bool isOnBattery) = DetectPowerStatus();
         (bool hagsSupported, bool hagsEnabled) = DetectHagsState(osBuild);
         (string planGuid, string planName) = GetActivePowerPlan();
-        int renderTier = RenderCapability.Tier >> 16;
 
         return new SystemHardwareInfo
         {
@@ -51,7 +49,6 @@ public sealed partial class HardwareDetectionService
             IsAdministrator = isAdmin,
             HasBattery = hasBattery,
             IsOnBattery = isOnBattery,
-            WpfRenderTier = renderTier,
             HagsSupported = hagsSupported,
             HagsEnabled = hagsEnabled,
             ActivePowerPlanGuid = planGuid,

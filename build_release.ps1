@@ -11,7 +11,7 @@ $SelfContainedDir = Join-Path $ReleaseRoot "win-x64-self-contained"
 $HashFile = Join-Path $ReleaseRoot "SHA256SUMS.txt"
 
 Write-Host "==================================================================" -ForegroundColor Magenta
-Write-Host "  ALBERT FPS OPTIMIZER v4.1 — BUILD & RELEASE PACKAGER (.NET 8)   " -ForegroundColor White
+Write-Host "  ALBERT FPS OPTIMIZER v4.2 — NATIVE CLI RELEASE PACKAGER (.NET 8)" -ForegroundColor White
 Write-Host "==================================================================" -ForegroundColor Magenta
 
 if (Test-Path $ReleaseRoot) {

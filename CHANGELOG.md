@@ -5,6 +5,20 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0
 
 ---
 
+## [4.2.0] - 2026-12-29
+
+### Adicionado
+- **Console Nativo Estilo Minimalista Git Bash (`ConsoleHostInterop.cs`, `AnsiStyle.cs`, `GitBashCliShell.cs`, `Program.cs`):**
+  - Conversão integral da interface para aplicação Console nativa do Windows (`<OutputType>Exe</OutputType>`, subsistema PE `WINDOWS_CUI`) com renderização ANSI/VT100 fluida sem flickering, UTF-8 sem BOM e encerramento limpo de estado de cores (`Console.CancelKeyPress` / `ProcessExit`).
+  - Fidelidade visual ao terminal Git Bash escuro no Windows 10/11: fundo preto sólido `#000000` (via `SetConsoleScreenBufferInfoEx` em `conhost.exe` e `OSC 11` no Windows Terminal), barra de título escura DWM (`DwmSetWindowAttribute`), título `ALBERT-FPS:/c/Users/<usuario>` e prompt `usuario@HOST ALBERT-FPS ~` seguido por `$ `.
+  - Integração nativa do ícone oficial `ALBERT FPS.ico` no cabeçalho PE (`<ApplicationIcon>`) e aplicação dinâmica à janela do console via `ExtractIconExW` + `WM_SETICON`.
+  - Seletor nativo de arquivos do Windows Explorer via Win32 `GetOpenFileNameW` (`comdlg32.dll`) em thread STA, eliminando qualquer dependência de frameworks GUI.
+
+### Removido
+- Remoção completa da camada gráfica desktop WPF (`UseWPF`, `App.xaml`, `Views/` e modelos exclusivos de data-binding visual), reduzindo drasticamente o tamanho do binário e o consumo de memória.
+
+---
+
 ## [4.1.0] - 2026-12-28
 
 ### Adicionado
