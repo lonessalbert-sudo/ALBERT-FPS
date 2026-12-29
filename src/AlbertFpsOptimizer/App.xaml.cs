@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Threading;
+using AlbertFpsOptimizer.Services;
 using AlbertFpsOptimizer.Views;
 
 namespace AlbertFpsOptimizer;
@@ -10,6 +11,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        GitHubUpdateService.CleanupPreviousUpdateBackups();
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 

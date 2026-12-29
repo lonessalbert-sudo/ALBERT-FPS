@@ -35,7 +35,7 @@
                             BorderThickness="1"
                             CornerRadius="6"
                             Padding="10,4">
-                        <TextBlock Text="ALBERT FPS ENGINE v4.0"
+                        <TextBlock Text="ALBERT FPS ENGINE v4.1"
                                    Foreground="{StaticResource AccentLightBrush}"
                                    FontSize="11"
                                    FontWeight="Bold"/>

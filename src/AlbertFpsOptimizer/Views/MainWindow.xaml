@@ -5,9 +5,9 @@
         Title="ALBERT PRO OPTIMIZER // ROBLOX &amp; STRAP 3D CLI [ADMIN]"
         Icon="pack://application:,,,/Assets/ALBERT FPS.ico"
         Width="1060"
-        Height="735"
+        Height="770"
         MinWidth="900"
-        MinHeight="630"
+        MinHeight="660"
         WindowStyle="None"
         Background="#07080D"
         WindowStartupLocation="CenterScreen"
@@ -75,7 +75,8 @@
                                    Width="19" Height="19"
                                    RenderOptions.BitmapScalingMode="HighQuality"
                                    Margin="0,0,8,0"/>
-                            <TextBlock Text="&gt;_ ALBERT PRO OPTIMIZER // ROBLOX &amp; STRAP 3D CLI v4.0"
+                            <TextBlock x:Name="TitleBarVersionText"
+                                       Text="&gt;_ ALBERT PRO OPTIMIZER // ROBLOX &amp; STRAP 3D CLI v4.1.0"
                                        FontFamily="Consolas"
                                        FontSize="12.5"
                                        FontWeight="Bold"
@@ -236,7 +237,7 @@
                                        Foreground="#A855F7"
                                        FontWeight="Bold"
                                        Margin="0,0,0,8"
-                                       Text="+---------------------------------- MENU PRINCIPAL CLI (USE TECLAS [0-9], SETAS OU CLIQUE) ----------------------------------+"/>
+                                       Text="+-------------------------------- MENU PRINCIPAL CLI (USE TECLAS [0-9 / U], SETAS OU CLIQUE) --------------------------------+"/>
 
                             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                 <ItemsControl x:Name="CliMenuItemsControl">
@@ -473,7 +474,7 @@
                             <Run Text="albert@optimizer" Foreground="#22D3EE" FontWeight="Bold"/>
                             <Run x:Name="PromptModeTagRun" Text=" [MENU]" Foreground="#A855F7" FontWeight="Bold"/>
                             <Run Text=" &gt;&gt; " Foreground="#C084FC" FontWeight="Bold"/>
-                            <Run x:Name="PromptInstructionRun" Text="Escolha uma opcao [0-9]: " Foreground="#94A3B8"/>
+                            <Run x:Name="PromptInstructionRun" Text="Escolha uma opcao [0-9 / U]: " Foreground="#94A3B8"/>
                             <Run x:Name="PromptTypedBufferRun" Text="" Foreground="#FFFFFF" FontWeight="Bold"/>
                             <Run x:Name="PromptCursorRun" Text="█" Foreground="#C084FC" FontWeight="Bold"/>
                         </TextBlock>

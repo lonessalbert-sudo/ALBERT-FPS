@@ -47,6 +47,7 @@ public partial class MainWindow : Window
     private readonly SystemOptimizerService _systemOptimizer = new();
     private readonly NetworkOptimizerService _networkOptimizer = new();
     private readonly ClientPresetService _clientPresetService = new();
+    private readonly GitHubUpdateService _updateService = new();
 
     private SystemHardwareInfo _hwInfo;
     private List<string> _discoveredPaths;
@@ -56,6 +57,8 @@ public partial class MainWindow : Window
     private CliScreenMode _mode = CliScreenMode.MainMenu;
     private int _selectedMenuIndex;
     private bool _createRestorePointOnFirstRun = true;
+    private bool _restartAvailableAfterUpdate;
+    private string _updatedExePathForRestart = string.Empty;
     private TaskCompletionSource<bool>? _yesNoTcs;
     private readonly DispatcherTimer _cursorBlinkTimer;
     private bool _cursorVisible = true;
@@ -94,6 +97,7 @@ public partial class MainWindow : Window
         BuildCliMenuOptions();
         CliMenuItemsControl.ItemsSource = MenuOptions;
         TerminalOutputListBox.ItemsSource = TerminalLines;
+        TitleBarVersionText.Text = $">_ ALBERT PRO OPTIMIZER // ROBLOX & STRAP 3D CLI v{GitHubUpdateService.GetLocalVersionString()}";
 
         HeaderEmblem3D.PauseStateChanged += isPaused =>
         {
@@ -134,6 +138,7 @@ public partial class MainWindow : Window
         MenuOptions.Add(new CliMenuOption { KeyCode = "7", Title = "Turbo Memoria RAM & Energia", Subtitle = "(Liberar RAM Standby via Kernel + Plano Alto Desempenho)", KeyBrush = CyanBrush, SubtitleBrush = SlateBrush });
         MenuOptions.Add(new CliMenuOption { KeyCode = "8", Title = "Configuracoes Avancadas CLI", Subtitle = "(HAGS GPU, Ponto de Restauracao, Preset Oficial e Backup)", KeyBrush = PurpleBrush, SubtitleBrush = SlateBrush });
         MenuOptions.Add(new CliMenuOption { KeyCode = "9", Title = "Reverter Tudo (Rollback 100% Fiel)", Subtitle = "(Restaurar Snapshot Exato original_state.json + Energia)", KeyBrush = AmberBrush, SubtitleBrush = AmberBrush });
+        MenuOptions.Add(new CliMenuOption { KeyCode = "U", Title = "Atualizar ALBERT FPS (GitHub Sync)", Subtitle = "(Buscar & Baixar Nova Versao Oficial em Tempo Real)", KeyBrush = GreenBrush, SubtitleBrush = PurpleBrush });
         MenuOptions.Add(new CliMenuOption { KeyCode = "0", Title = "Sair", Subtitle = "(Encerrar Terminal ALBERT FPS Optimizer)", KeyBrush = RedBrush, SubtitleBrush = DimGrayBrush });
 
         SelectMenuIndex(2); // Destaca [3] Otimizacao Completa Competitiva por padrão
@@ -237,7 +242,7 @@ public partial class MainWindow : Window
             AnimateMenuEntrance();
 
             PromptModeTagRun.Text = " [MENU]";
-            PromptInstructionRun.Text = "Escolha uma opcao [0-9] (ou Setas + Enter): ";
+            PromptInstructionRun.Text = "Escolha uma opcao [0-9 / U] (ou Setas + Enter): ";
         }
         else
         {
@@ -423,6 +428,14 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (e.Key == Key.U)
+            {
+                PromptTypedBufferRun.Text = "U";
+                ExecuteMainMenuCommand("U");
+                e.Handled = true;
+                return;
+            }
+
             string? digit = TryGetDigitFromKey(e.Key);
             if (digit != null)
             {
@@ -479,6 +492,14 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (e.Key == Key.U)
+            {
+                PromptTypedBufferRun.Text = "U";
+                ExecuteMainMenuCommand("U");
+                e.Handled = true;
+                return;
+            }
+
             string? digit = TryGetDigitFromKey(e.Key);
             if (digit != null && int.TryParse(digit, out int idx) && idx >= 1 && idx <= _discoveredPaths.Count)
             {
@@ -497,6 +518,14 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (e.Key == Key.U)
+            {
+                PromptTypedBufferRun.Text = "U";
+                ExecuteMainMenuCommand("U");
+                e.Handled = true;
+                return;
+            }
+
             string? digit = TryGetDigitFromKey(e.Key);
             if (digit != null)
             {
@@ -508,6 +537,12 @@ public partial class MainWindow : Window
 
         if (_mode == CliScreenMode.DoneWait)
         {
+            if (_restartAvailableAfterUpdate && e.Key == Key.R)
+            {
+                e.Handled = true;
+                RestartApplicationAfterUpdate();
+                return;
+            }
             if (e.Key == Key.C)
             {
                 e.Handled = true;
@@ -592,6 +627,9 @@ public partial class MainWindow : Window
                 break;
             case "9":
                 _ = RunRollbackCliAsync();
+                break;
+            case "U":
+                _ = RunGitHubUpdateCliAsync();
                 break;
             case "0":
                 Close();
@@ -1093,6 +1131,105 @@ public partial class MainWindow : Window
         Set3DTurboState(false);
 
         FinishToDoneScreen("TUDO RESTAURADO COM 100% DE FIDELIDADE! Seu Windows voltou ao estado exato pré-otimizacao.");
+    }
+
+    // ==================== [U] ATUALIZAÇÃO EM TEMPO REAL VIA GITHUB ====================
+
+    private async Task RunGitHubUpdateCliAsync()
+    {
+        _restartAvailableAfterUpdate = false;
+        _updatedExePathForRestart = string.Empty;
+        TerminalLines.Clear();
+
+        SetMode(
+            CliScreenMode.BusyExecuting,
+            headerTitle: "ATUALIZACAO SINCRONIZADA EM TEMPO REAL // GITHUB RELEASES",
+            promptInstruction: "Consultando repositorio publico lonessalbert-sudo/ALBERT-FPS...",
+            footerHint: ">> Verificando integridade e versoes oficiais no GitHub...");
+
+        string localVer = GitHubUpdateService.GetLocalVersionString();
+        AddCliLine("[REPOSITORIO]", CyanBrush, "https://github.com/lonessalbert-sudo/ALBERT-FPS", WhiteBrush);
+        AddCliLine("[VERSAO ATUAL]", PurpleBrush, $"v{localVer}", GreenBrush);
+        AddCliLine("", NeonPurpleBrush, "--------------------------------------------------------------------------------------------------------", NeonPurpleBrush);
+
+        Set3DTurboState(true);
+        try
+        {
+            UpdateCliProgress(12, "Consultando ultima versao disponivel no GitHub Releases...");
+            GitHubReleaseCheckResult check = await _updateService.CheckForUpdatesAsync();
+
+            if (!check.IsSuccess)
+            {
+                CliProgressPanel.Visibility = Visibility.Collapsed;
+                AddServiceLogLine(LogLevel.Warning, check.Message);
+                AddServiceLogLine(LogLevel.Info, "Nenhuma alteracao foi feita. Seu executavel atual continua 100% funcional.");
+                FinishToDoneScreen("VERIFICACAO FINALIZADA SEM ALTERACOES. Retorne ao menu com seguranca.");
+                return;
+            }
+
+            if (!check.IsUpdateAvailable)
+            {
+                UpdateCliProgress(100, $"Sistema sincronizado — v{localVer} e a versao mais recente!");
+                AddServiceLogLine(LogLevel.Success, check.Message);
+                FinishToDoneScreen($"VOCE JA ESTA NA VERSAO MAIS RECENTE (v{localVer})!");
+                return;
+            }
+
+            double sizeMb = check.ExeSizeBytes > 0 ? check.ExeSizeBytes / (1024.0 * 1024.0) : 0;
+            string sizeLabel = sizeMb > 0 ? $" ({sizeMb:F2} MB)" : string.Empty;
+            AddServiceLogLine(LogLevel.Section, $"Nova versao detectada: v{check.RemoteVersion}{sizeLabel} — {check.ReleaseTitle}");
+
+            GitHubUpdateApplyResult apply = await _updateService.DownloadAndApplyUpdateAsync(
+                check,
+                UpdateCliProgress,
+                AddServiceLogLine);
+
+            if (!apply.IsSuccess)
+            {
+                CliProgressPanel.Visibility = Visibility.Collapsed;
+                AddServiceLogLine(LogLevel.Error, apply.Message);
+                FinishToDoneScreen("ATUALIZACAO INTERROMPIDA COM SEGURANCA. O executavel atual permanece intacto.");
+                return;
+            }
+
+            _restartAvailableAfterUpdate = true;
+            _updatedExePathForRestart = apply.UpdatedExecutablePath;
+
+            AddCliLine("", NeonPurpleBrush, "--------------------------------------------------------------------------------------------------------", NeonPurpleBrush);
+            AddCliLine("[NOVA VERSAO]", GreenBrush, $"{apply.NewVersionText} instalada e autenticada via SHA-256!", GreenBrush);
+            AddCliLine("[INSTRUCAO  ]", AmberBrush, "Reinicie SOMENTE este aplicativo/script para carregar a nova versao (NAO precisa reiniciar o PC).", AmberBrush);
+            AddCliLine("", NeonPurpleBrush, "========================================================================================================", NeonPurpleBrush);
+
+            SetMode(
+                CliScreenMode.DoneWait,
+                promptInstruction: "Pressione [R] para Reiniciar o App agora, ou [ENTER/ESC] para voltar ao Menu: ",
+                footerHint: ">> [R] Reiniciar Somente o Aplicativo Agora (Carregar Nova Versao)  |  [ENTER / ESC] Menu  |  [C] Copiar Log");
+        }
+        finally
+        {
+            Set3DTurboState(false);
+        }
+    }
+
+    private void RestartApplicationAfterUpdate()
+    {
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(_updatedExePathForRestart) && File.Exists(_updatedExePathForRestart))
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = _updatedExePathForRestart,
+                    WorkingDirectory = Path.GetDirectoryName(_updatedExePathForRestart) ?? AppContext.BaseDirectory,
+                    UseShellExecute = true
+                });
+                Close();
+            }
+        }
+        catch (Exception ex)
+        {
+            AddServiceLogLine(LogLevel.Warning, $"Nao foi possivel reiniciar automaticamente ({ex.Message}). Feche e abra o executavel manualmente.");
+        }
     }
 
     private void FinishToDoneScreen(string? bannerMessage = null)
